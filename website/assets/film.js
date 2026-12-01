@@ -152,7 +152,7 @@ beats.forEach((b) => { b.c.classList.remove('fm-long'); b.ht = b.t.offsetHeight;
 B = parseFloat(getComputedStyle(beats[1].t).bottom) || vh * .07;
 const hold = Math.round(sv * .18), coarse = matchMedia('(pointer: coarse)').matches;
 beats.forEach((b, i) => {
-b.long = b.ht > sv * .56 || (b.type === 'head' && open); b.c.classList.toggle('fm-long', b.long);
+b.long = b.ht > sv * (b.type === 'close' && vw >= 700 ? .68 : .56) || (b.type === 'head' && open); b.c.classList.toggle('fm-long', b.long);
 if (b.type === 'head' && open) { b.c.style.removeProperty('--mt'); return; }
 const prevLong = i && beats[i - 1].long;
 b.c.style.setProperty('--mt', Math.round(b.long ? sv * .3 : !i ? (coarse ? sv + 6 : sv * .42) - B : (b.type === 'title' || b.type === 'end' || b.type === 'close' || prevLong ? sv * .1 : sv * .04 - hold) - b.ht) + 'px');

@@ -34,6 +34,21 @@ html[lang="hi"] .cx-today-k { font-size: .88rem; }
 :root.rt-news { --rt-b: calc(44px + .5rem); }
 /* a short screen has room for one row: what is new is still said on the cards and at the top of the library */
 @media (max-height: 699px) { :root.rt-news { --rt-b: 0px; } .cx-today--new { display: none; } }
+/* a wide screen that is not tall (a tablet on its side, a laptop): stacked over the Continue card these rows pushed it, and the
+   opening's buttons, below the screen. The card keeps its own place and the rows stand beside it. */
+@media (min-width: 900px) and (max-height: 860px) {
+  /* a reader with a place kept never sees "Read the first story" (arrival.css, once the card is in); here it must not stand even for
+     the first paint: in the narrower column beside these rows it made the foot taller, and the opening jumped when it went */
+  :root.rt-back.cx-has-last .cx-open-foot .cx-first { display: none; }
+  :root.rt-back.cx-has-last .cx-open-side { grid-template-columns: minmax(0, 24rem) minmax(0, 18rem); width: min(100%, 42.5rem); max-width: none; min-height: var(--cont-h); }
+  :root.rt-back.cx-has-last .cx-open-side .cx-continue { grid-column: 1; grid-row: 1 / span 2; align-self: end; }
+  :root.rt-back.cx-has-last .cx-open-side .cx-today { grid-column: 2; align-self: end; }
+  /* today's story keeps the lower place, level with the card's foot, whether or not a line stands above it */
+  :root.rt-back.cx-has-last .cx-open-side [data-rt-today] { grid-row: 2; }
+  /* a reading-time greeting takes the upper place beside the card; the new stories are still marked on their cards */
+  :root.rt-back.cx-has-last .cx-open-side .cx-greet { grid-column: 2; align-self: end; }
+  :root.rt-back.cx-has-last .cx-open-side:has(.cx-greet:not([hidden])) .cx-today--new { display: none; }
+}
 
 /* ---------- "Now showing": the first story read, today's beside it ---------- */
 .cx-now-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; }
@@ -41,6 +56,11 @@ html[lang="hi"] .cx-today-k { font-size: .88rem; }
 .cx-now-today { max-width: 100%; }
 .cx-now-today small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 15rem; font-size: .9em; font-weight: 400; opacity: .92; }
 .cx-now-today small::before { content: "·\00a0"; }
+/* the long title is cut with an ellipsis inside the column; without these its full width widened the whole block past a small phone */
+.cx-now-body { grid-template-columns: minmax(0, 1fr); }
+.cx-now-btns { justify-self: stretch; min-width: 0; }
+.cx-now-today > span { flex: none; }
+.cx-now-today small { flex: 0 1 auto; }
 
 /* ---------- the daily page: a shorter title card, with the day ---------- */
 .is-cx-head .ed-page-head.ed-page-head--today { min-height: clamp(19rem, 46svh, 30rem); }
@@ -102,6 +122,21 @@ html[lang="hi"] :is(.cb-dm, .cb-dsum) { font-size: .94rem; }
 /* on a wide screen there is room for the story's one-line summary as well */
 @media (min-width: 700px) { .cb-dsum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; max-width: 30rem; } }
 @media (max-width: 699px) { .fm .cb-door--pic { column-gap: .8rem; } }
+/* in the film the last card stays short enough to be held low over the final painting (taller, the film lets it scroll past
+   and shades the whole picture behind it; on an upright tablet the held card's shade reached the faces) */
+@media (min-width: 700px) {
+  .fm .cb-door--pic :is(.cb-dsum, .cb-dm) { display: none; }
+  .fm .cb-door--pic .cb-dp { width: 5.25rem; }
+}
+
+/* a narrow column (a 320 px phone, or text at twice the size): the painting gives its room to the words */
+.cb-doors { container-type: inline-size; }
+@container (max-width: 16rem) {
+  .cb-door.cb-door--pic { grid-template-columns: minmax(0, 1fr) auto; }
+  .cb-door.cb-door--pic .cb-dp { display: none; }
+  .cb-door.cb-door--pic :is(.cb-dk, .cb-dn, .cb-ds, .cb-dm, .cb-dsum) { grid-column: 1; }
+  .cb-door.cb-door--pic .cb-da { grid-column: 2; }
+}
 
 /* ---------- a finished story's opening: "You have read this story. Next: ..." (the same quiet line as "Pick up at scene N", joyb.css .pk) ---------- */
 html.rt-read:not(.rt-read-in) .kp--hero { margin-top: calc(.95rem + .55rem + 44px); }
